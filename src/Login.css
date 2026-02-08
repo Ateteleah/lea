@@ -1,0 +1,84 @@
+/* Page layout */
+.login {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.intro {
+  font-size: 16px;
+  color: #444;
+}
+
+/* Login card */
+.login-form {
+  background: #fff;
+  padding: 40px;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 20px;
+  border: 2px solid #42a5f5;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+}
+
+/* Form */
+.login-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.login-form input {
+  padding: 14px;
+  border-radius: 10px;
+  border: 1.5px cornflowerblue;
+  font-size: 16px;
+}
+
+.login-form input:focus {
+  outline: none;
+  border-color: #42a5f5;
+}
+
+/* Button */
+.login-form button {
+  padding: 15px;
+  background: #42a5f5;
+  color:#000;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.login-form button:hover {
+  background: #1e88e5;
+}
+
+/* Links */
+.login-links {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.login-links a {
+  text-decoration: none;
+  color: #1e88e5;
+  font-size: 14px;
+}
