@@ -36,9 +36,22 @@ const Home = () => {
                 description={card.description}
                 icon={card.icon}
                 link={card.link}
-                image={card.image}
               />
             ))}
+          </div>
+          <div className="home-social">
+            <p className="home-social-title">Connect with us</p>
+            <div className="home-social-buttons">
+              <a className="social-btn facebook" href="#facebook" aria-label="Visit our Facebook">
+                <span className="social-icon">f</span> Facebook
+              </a>
+              <a className="social-btn instagram" href="#instagram" aria-label="Visit our Instagram">
+                <span className="social-icon">◎</span> Instagram
+              </a>
+              <a className="social-btn twitter" href="#twitter" aria-label="Visit our Twitter">
+                <span className="social-icon">𝕏</span> Twitter
+              </a>
+            </div>
           </div>
         </div>
       </main>

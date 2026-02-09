@@ -15,6 +15,9 @@ const SideNav = () => {
         <span></span>
         <span></span>
         <span></span>
+        <span className="line"></span>
+        <span className="line"></span>
+        <span className="line"></span>
       </div>
 
       {/* Side Navigation */}

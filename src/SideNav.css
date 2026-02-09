@@ -1,40 +1,41 @@
+/* SideNav Styles - Fresh Coral Theme */
+
 .hamburger {
   position: fixed;
-  top: 20px;
-  left: 20px;
-  width: 40px;
-  height: 35px;
+  top: 24px;
+  left: 24px;
+  width: 48px;
+  height: 48px;
   cursor: pointer;
   z-index: 1001;
-  background: linear-gradient(135deg, #42a5f5, #1e88e5);
-  border-radius: 8px;
+  background: var(--primary);
+  border-radius: var(--radius);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 5px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  padding: 8px;
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
   transition: all 0.3s ease;
 }
 
 .hamburger:hover {
   transform: scale(1.05);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
 }
 
 .line {
   display: block;
-  width: 25px;
+  width: 28px;
   height: 3px;
-  background: linear-gradient(90deg, #fff, #b0b0c1);
-  margin: 3px 0;
+  background: white;
+  margin: 4px 0;
   border-radius: 2px;
   transition: all 0.3s ease;
 }
 
 .hamburger.active .line:nth-child(1) {
-  transform: translateY(6px) rotate(45deg);
-  background: #ffeb3b;
+  transform: translateY(7px) rotate(45deg);
 }
 
 .hamburger.active .line:nth-child(2) {
@@ -43,82 +44,115 @@
 }
 
 .hamburger.active .line:nth-child(3) {
-  transform: translateY(-6px) rotate(-45deg);
-  background: #ffeb3b;
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 .sidenav {
   position: fixed;
   top: 0;
-  left: -300px;
-  width: 300px;
+  left: -320px;
+  width: 320px;
   height: 100vh;
-  background: linear-gradient(135deg, #1e1e2f, #2a2a3d);
-  padding-top: 80px;
-  transition: left 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+  background: var(--bg-card);
+  padding-top: 100px;
+  transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   z-index: 1000;
-  box-shadow: 2px 0 20px rgba(0,0,0,0.5);
-  border-right: 2px solid #42a5f5;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.1);
+  border-right: 1px solid var(--border);
 }
 
-.sidenav.open { left: 0; }
+.sidenav.open {
+  left: 0;
+}
+
+.logo {
+  color: var(--text-primary);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  padding: 0 28px 28px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
 
 .sidenav a {
-  display: block;
-  padding: 18px 25px;
-  color: #b0b0c1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 28px;
+  color: var(--text-secondary);
   text-decoration: none;
-  font-size: 18px;
+  font-size: 1rem;
   font-weight: 500;
-  font-family: 'Segoe UI', sans-serif;
-  border-bottom: 1px solid rgba(66,165,245,0.1);
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
   position: relative;
-  overflow: hidden;
-}
-
-.sidenav a::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(66,165,245,0.1), transparent);
-  transition: left 0.5s ease;
 }
 
 .sidenav a:hover {
-  color: #42a5f5;
-  background: rgba(66,165,245,0.05);
-  padding-left: 35px;
-  border-left: 4px solid #42a5f5;
+  color: var(--primary);
+  background: rgba(255, 107, 107, 0.05);
+  padding-left: 32px;
 }
 
-.sidenav a:hover::before { left: 100%; }
+.sidenav a:hover::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--primary);
+}
 
 .sidenav.open::after {
   content: '';
   position: fixed;
   top: 0;
-  left: 300px;
-  width: calc(100vw - 300px);
-  height: 100vh;
-  background: rgba(92, 159, 175, 0.5);
+  left: 320px;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
   z-index: -1;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 900;
 }
 
 @media (max-width: 600px) {
   .hamburger {
-    top: 15px;
-    left: 15px;
-    width: 35px;
-    height: 30px;
+    top: 16px;
+    left: 16px;
+    width: 44px;
+    height: 44px;
   }
-  .line { width: 20px; height: 2.5px; }
-  .hamburger.active .line:nth-child(1) { transform: translateY(5px) rotate(45deg); }
-  .hamburger.active .line:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
-  .sidenav { width: 280px; left: -280px; }
-  .sidenav.open { left: 0; }
-  .sidenav.open::after { left: 280px; width: calc(100vw - 280px); }
+
+  .line {
+    width: 24px;
+    height: 2.5px;
+  }
+
+  .hamburger.active .line:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .hamburger.active .line:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .sidenav {
+    width: 280px;
+    left: -280px;
+  }
+
+  .sidenav.open {
+    left: 0;
+  }
+
+  .sidenav.open::after {
+    left: 280px;
+  }
 }

@@ -1,57 +1,61 @@
-/* Terms & Conditions Page Styles */
+/* Terms & Conditions Page Styles - Fresh Coral Theme */
 
 .terms {
   min-height: 100vh;
-  background: linear-gradient(135deg, #1e1e2f, #2a2a3d);
-  color: #fff;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  padding: 20px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  padding: 120px 20px 60px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
 }
 
 .header {
   text-align: center;
-  padding: 40px 20px;
-  background: rgba(21, 21, 38, 0.8);
-  border-radius: 16px;
+  padding: 40px 32px;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
   margin-bottom: 40px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  max-width: 800px;
+  width: 100%;
   position: relative;
 }
 
 .share-button {
   position: absolute;
-  top: 20px;
-  right: 20px;
-  background: #42a5f5;
-  color: #fff;
+  top: 24px;
+  right: 24px;
+  background: var(--primary);
+  color: white;
   border: none;
-  padding: 10px 15px;
-  border-radius: 8px;
+  padding: 12px 20px;
+  border-radius: var(--radius);
   cursor: pointer;
-  font-size: 14px;
-  font-weight: bold;
-  transition: background 0.3s ease;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
 }
 
 .share-button:hover {
-  background: #1976d2;
+  background: var(--primary-dark);
+  transform: translateY(-2px);
 }
 
 .header h1 {
-  margin: 0 0 20px 0;
-  font-size: 36px;
-  font-weight: bold;
-  color: #42a5f5;
+  margin: 0 0 16px 0;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
 .intro {
-  font-size: 18px;
-  color: #b0b0c1;
-  line-height: 1.6;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
   max-width: 600px;
   margin: 0 auto;
 }
@@ -59,75 +63,79 @@
 .content {
   max-width: 800px;
   margin: 0 auto;
-  background: rgba(21, 21, 38, 0.8);
-  border-radius: 16px;
-  padding: 40px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
 }
 
 .content h2 {
-  color: #42a5f5;
-  font-size: 24px;
-  margin-top: 30px;
-  margin-bottom: 15px;
-  border-bottom: 2px solid #42a5f5;
-  padding-bottom: 10px;
+  color: var(--primary);
+  font-size: 1.4rem;
+  margin-top: 32px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+}
+
+.content h2:first-child {
+  margin-top: 0;
 }
 
 .content p {
-  line-height: 1.7;
+  line-height: 1.8;
   margin-bottom: 20px;
-  color: #b0b0c1;
+  color: var(--text-secondary);
 }
 
 .content ul {
   margin: 20px 0;
-  padding-left: 30px;
+  padding-left: 24px;
 }
 
 .content li {
-  margin-bottom: 10px;
-  color: #b0b0c1;
+  margin-bottom: 12px;
+  color: var(--text-secondary);
+  line-height: 1.7;
 }
 
 .content strong {
-  color: #ffeb3b;
-  font-weight: bold;
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
 /* Responsive Design */
 @media (max-width: 900px) {
   .content {
-    padding: 30px 20px;
-  }
-
-  .header h1 {
-    font-size: 32px;
+    padding: 36px 28px;
   }
 }
 
 @media (max-width: 600px) {
   .terms {
-    padding: 10px;
+    padding: 100px 16px 40px;
   }
 
   .header {
-    padding: 20px 10px;
+    padding: 32px 24px;
   }
 
   .header h1 {
-    font-size: 28px;
+    font-size: 1.75rem;
   }
 
-  .intro {
-    font-size: 16px;
+  .share-button {
+    position: static;
+    margin-top: 16px;
   }
 
   .content {
-    padding: 20px 15px;
+    padding: 24px 20px;
   }
 
   .content h2 {
-    font-size: 20px;
+    font-size: 1.2rem;
   }
 }

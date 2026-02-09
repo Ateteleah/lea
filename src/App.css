@@ -1,36 +1,16 @@
-/* Global */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* App Styles - Fresh Coral Theme */
 
-body {
-  font-family: 'Segoe UI', sans-serif;
-  min-height: 100vh;
-  background: url('/HD wallpaper_ fjord, lakeside, boats, house, europe, norway, sogn og fjordane.jpg')
-    no-repeat center/cover fixed;
-}
-
-/* Dark overlay */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.5);
-  z-index: -1;
-}
-
-/* Page layout */
+/* Layout */
 .dashboard {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding: 100px 2rem 3rem;
+  background: var(--bg-primary);
 }
 
 .main-content {
   flex: 1;
-  padding: 4rem 2rem;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -43,25 +23,178 @@ body::before {
 }
 
 .content-wrapper h1 {
-  color: #fff;
-  font-size: 2.5rem;
-  margin-bottom: 3rem;
-  text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+  font-size: clamp(2rem, 2.8vw, 3rem);
+  margin-bottom: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
-/* Cards layout */
+/* Cards */
 .cards-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
   width: 100%;
+  justify-content: center;
 }
 
-/* Card separation */
 .card {
-  background: rgba(30,30,30,0.95);
-  padding: 2rem;
-  border-radius: 18px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-  color: #fff;
+  background: var(--bg-card);
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius);
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(254, 202, 87, 0.1));
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.card-description {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.card-link {
+  margin-top: auto;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: gap 0.2s ease;
+}
+
+.card-link:hover {
+  gap: 12px;
+}
+
+/* Home social */
+.home-social {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.home-social-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.home-social-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.home-social-buttons .social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  border: 2px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.home-social-buttons .social-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.home-social-buttons .social-icon {
+  font-size: 1.2rem;
+}
+
+/* Social Button Colors */
+.home-social-buttons .social-btn.facebook {
+  border-color: #1877f2;
+  color: #1877f2;
+}
+
+.home-social-buttons .social-btn.facebook:hover {
+  background: rgba(24, 119, 242, 0.1);
+}
+
+.home-social-buttons .social-btn.instagram {
+  border-color: #e1306c;
+  color: #e1306c;
+}
+
+.home-social-buttons .social-btn.instagram:hover {
+  background: rgba(225, 48, 108, 0.1);
+}
+
+.home-social-buttons .social-btn.twitter {
+  border-color: #1da1f2;
+  color: #1da1f2;
+}
+
+.home-social-buttons .social-btn.twitter:hover {
+  background: rgba(29, 161, 242, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 90px 1rem 2rem;
+  }
+
+  .cards-container {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    max-width: 100%;
+  }
 }
